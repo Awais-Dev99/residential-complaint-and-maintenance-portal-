@@ -56,7 +56,7 @@ export default function AccountPage({ onAuthenticated }: Props) {
           {mode === "resident-register" && <label>Full name<input required value={name} onChange={(event) => setName(event.target.value)} placeholder="Your full name" /></label>}
           <label>Username<input required value={username} onChange={(event) => setUsername(event.target.value)} placeholder="Enter username" autoComplete="username" /></label>
           <label>Password<input required type="password" minLength={6} value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Enter password" autoComplete={mode === "resident-register" ? "new-password" : "current-password"} /></label>
-          {mode === "authority-login" && <div className="credential-hint">Demo administrator: <strong>admin / admin123</strong></div>}
+          {mode === "authority-login" && <div className="credential-hint"><strong>Just for admin and Maintenance Staff</strong></div>}
           {error && <div className="auth-error" role="alert">{error}</div>}
           <button className="primary auth-submit" disabled={submitting}>{submitting ? "Please wait..." : mode === "resident-register" ? "Create account" : "Log in"}</button>
           {mode === "resident-login" && <button type="button" className="auth-secondary" onClick={() => changeMode("resident-register")}>Create new account</button>}
